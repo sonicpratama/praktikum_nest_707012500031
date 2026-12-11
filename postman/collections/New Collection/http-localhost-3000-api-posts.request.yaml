@@ -1,0 +1,40 @@
+$kind: http-request
+name: http://localhost:3000/api/posts
+description: ""
+url: http://localhost:3000/api/posts
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: title
+      value: Belajar NestJS
+      description: ""
+      disabled: false
+    - type: text
+      key: content
+      value: "\tIni artikel pertama Budi"
+      description: ""
+      disabled: false
+    - type: file
+      key: file
+      src: []
+      description: ""
+      disabled: false
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_budi}}"
+scripts:
+  - type: afterResponse
+    code: "const data = pm.response.json();\r
+
+      \r
+
+      if (data.id) {\r
+
+      \    pm.collectionVariables.set(\"post_id\", data.id);\r
+
+      }"
+    language: text/javascript
+order: 2000

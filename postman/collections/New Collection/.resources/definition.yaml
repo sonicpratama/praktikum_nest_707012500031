@@ -1,0 +1,4 @@
+$kind: collection
+variables:
+  token_budi: ""
+  post_id: ""

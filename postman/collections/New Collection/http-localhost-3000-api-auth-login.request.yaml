@@ -1,0 +1,29 @@
+$kind: http-request
+name: http://localhost:3000/api/auth/login
+description: ""
+url: http://localhost:3000/api/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"budi@gmail.com\",\r
+
+    \    \"password\": \"budi12345678\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const data = pm.response.json();\r
+
+      if (data.access_token) {\r
+
+      // request bernama \"Login Andi\" menyimpan ke token_andi\r
+
+      const name = pm.info.requestName.includes(\"Andi\") ? \"token_andi\" : \"token_budi\";\r
+
+      pm.collectionVariables.set(name, data.access_token);\r
+
+      }"
+    language: text/javascript
+order: 1000
